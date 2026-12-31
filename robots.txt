@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nartworksx.github.io/editorlab-my/sitemap.xml

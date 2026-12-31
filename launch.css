@@ -1,0 +1,107 @@
+@media(prefers-reduced-motion:no-preference){
+  body[data-route]:not([data-route=""]) .routeIntro{animation:confirmIn .22s ease-out}
+}
+#splash{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:120;background:radial-gradient(ellipse at 50% 35%,#250c48,#08080b 66%);pointer-events:none}
+#splash strong{font-weight:800;font-size:24px;letter-spacing:-1px}
+#splash span{font-size:10px;font-weight:800;letter-spacing:.26em;color:#cda8ff}
+#readingLine{position:fixed;top:0;left:0;height:2px;width:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#7320fb,#e4adff);z-index:55;pointer-events:none}
+.openSearch,.toTop{display:inline-grid;place-items:center;flex:none;height:40px;width:40px;border-radius:50%;color:white}
+.openSearch{margin-right:8px}
+.openSearch:hover,.toTop:hover{background:#3d285a}
+.openSearch svg{width:18px}
+#lang{margin-right:15px;min-height:40px;min-width:32px}
+.toTop{position:fixed;bottom:24px;right:20px;z-index:10;background:#1e142cec;border:1px solid #b291d559;box-shadow:0 6px 24px #0005;backdrop-filter:blur(16px)}
+#upgrade{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;z-index:24}
+.palette{padding:0;background:#14121c;border-color:#ffffff29;max-width:680px;width:92vw;box-shadow:0 32px 120px #000b;overflow:hidden}
+.palette::backdrop{background:#05030bc4;backdrop-filter:blur(13px)}
+.searchTop,.searchFoot,.utilities{display:flex;gap:15px;align-items:center;justify-content:space-between}
+.searchTop{padding:16px 22px;border-bottom:1px solid #ffffff20}
+.searchTop svg{flex:none;color:#c595ff}
+.searchTop input{background:none;border:none;padding:8px 0;font-size:17px;margin:0;outline:none}
+.searchTop button{padding:6px 10px;background:#ffffff08;border:1px solid #ffffff24;color:#d2cbdc;border-radius:8px;font-size:12px}
+#matches{padding:10px;max-height:min(50dvh,442px);overflow:auto;overscroll-behavior:contain;scroll-behavior:auto}
+.option{padding:12px;border-radius:11px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 12px;align-items:center;font-size:15px}
+.option:hover,.option[aria-selected=true]{background:#2f2048;color:#fff}
+.option span{color:#c4a4fe;font-size:12px}
+.option p{grid-column:1/-1;text-align:left;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.searchFoot,.empty{padding:14px 23px;color:#b9afc8;font-size:12px;border-top:1px solid #ffffff1f}
+.utilities{flex-wrap:wrap;justify-content:flex-start;gap:10px 24px;width:100%;padding-top:14px;border-top:1px solid #ffffff14}
+.utilities button,.issue{font-weight:600;font-size:13px;color:#b7b1c3;padding:8px 0}
+.utilities button:hover,.issue:hover{color:#d6b3ff}
+.issue{margin-left:22px}
+#fullLab[hidden]+.issue{margin:16px 0 0}
+#toast{pointer-events:none}
+body:has(#station.big) .toTop{display:none}
+@media(min-width:881px) and (max-width:1020px){.bar nav{font-size:12px;gap:10px}.bar .btn{font-size:12px;padding:0 10px}.bar{width:96%}.brand{font-size:16px}.brand img{width:34px}.openSearch{margin-right:0}#lang{margin-right:6px}}
+@media(max-width:880px){
+.openSearch{margin-left:auto;margin-right:0}
+#lang{margin:0 6px 0 0;padding:4px}
+.toTop{bottom:calc(94px + env(safe-area-inset-bottom));right:12px}
+#toast{bottom:calc(96px + env(safe-area-inset-bottom));width:max-content;max-width:92%}
+.utilities{justify-content:center}
+.toolButtons button,.tools button,#labTabs button,#challenge button,.filters button{min-height:40px}
+#menu{width:32px}
+}
+@media(max-width:700px){
+.bar{padding:0 9px 0 12px}
+.brand{font-size:14px}
+.brand img{width:30px}
+.bar .btn{height:35px}
+.openSearch{width:34px}
+#lang{font-size:12px}
+.palette{margin:12dvh auto auto;border-radius:18px}
+.option{display:flex;align-items:flex-start;flex-direction:column;gap:4px}
+.option p{width:100%;font-size:12px}
+.searchFoot span:last-child{display:none}
+.searchTop{padding:10px 14px;gap:9px}
+.searchTop input{font-size:16px}
+#matches{max-height:42dvh}
+.issue{margin-left:15px}
+#labGroups button{min-height:38px}
+#brief .btn{min-height:44px}
+}
+@media(max-width:374px){.bar .btn{display:none}.brand{font-size:15px}}
+@media(prefers-reduced-motion:no-preference){
+body:not([data-route]) #splash,body[data-route=""] #splash{display:flex;animation:launchScreen .58s ease forwards}
+#splash img{animation:resolveLogo .45s ease-out}
+#toast:not([hidden]),.palette[open],.toTop:not([hidden]){animation:confirmIn .19s ease-out}
+@keyframes resolveLogo{from{scale:.74;rotate:-12deg}to{scale:1;rotate:0deg}}
+@keyframes launchScreen{0%,40%{opacity:1}100%{visibility:hidden;opacity:0}}
+@keyframes confirmIn{from{opacity:0;translate:0 5px}to{opacity:1;translate:0}}
+}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* Final Polish */
+.bar .btn{background:linear-gradient(115deg,#823ce3,#5b21b1);border:1px solid #ffffff42;color:white;white-space:nowrap}
+.bar .btn:hover{background:#7030cb}
+.bar .shortQuote{display:none}
+body[data-route="services"] main>#faq{display:grid!important;margin-top:56px}
+#faq summary{line-height:1.45;padding-right:12px}
+#faq details[open] summary{color:#d9bdff}
+#brief .hint{margin:0;color:#c6bfd4;font-size:14px;line-height:1.6}
+#brief input,#brief textarea,#brief select{font-size:16px}
+#produk article a{min-height:44px}
+@media(max-width:1180px){
+ .bar .fullQuote{display:none}.bar .shortQuote{display:inline}
+}
+@media(max-width:880px){
+ html{scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ #dock{padding:5px;width:min(92%,440px)}
+ #dock a{min-height:45px;align-content:center}
+ #dock.away:not(:focus-within),body:has(#brief :is(input,textarea,select):focus) #dock{translate:0 calc(100% + 32px + env(safe-area-inset-bottom));pointer-events:none}
+ #brief :is(input,textarea,select,button,h3){scroll-margin-block:105px}
+ .bar .btn{font-size:12px;padding-inline:13px}
+}
+@media(max-width:374px){.bar .btn{display:none}}
+@media(prefers-reduced-motion:no-preference){
+ #dock{transition:translate .2s ease-out}
+ #produk article a svg,.bar .btn svg{transition:translate .2s ease}
+ #produk article a:is(:hover,:focus-visible) svg,.bar .btn:is(:hover,:focus-visible) svg{translate:2px -2px}
+ #faq details[open] p{animation:confirmIn .18s ease-out}
+ .btn:active{scale:.98}
+ ::view-transition-old(root){animation-duration:.13s}
+ ::view-transition-new(root){animation-duration:.22s}
+}
+.lightMotion :is(#splash,#splash img,.routeIntro,.orbit,.orbit img,.hero *,#produk article){animation:none!important;transition:none!important}
+.lightMotion #splash{display:none!important}
+.lightMotion :is(.bar,#dock){backdrop-filter:none;background:#111019}

@@ -1,0 +1,118 @@
+html{--accent:#a361ff}
+.brand img{height:auto}
+.hero .label,.label,.tag,#fullLab,#backHome,.price{color:color-mix(in srgb,var(--accent),white 36%)}
+h2:before,nav a.active:after{background:var(--accent)}
+.btn:not(.ghost):not(.bar .btn){background:linear-gradient(125deg,color-mix(in srgb,var(--accent),#6300d9 35%),color-mix(in srgb,var(--accent),#35018c 65%))}
+.tag{display:block;margin:0 0 12px;font-weight:800;letter-spacing:.04em}
+#labGroups{gap:clamp(16px,2.4vw,40px)}
+#labTabs{gap:10px}
+#labTabs button,#toolHead>div:first-child,#directory a{display:flex;gap:9px;align-items:center}
+#labTabs button{min-height:43px}
+#labTabs svg,#directory svg,#toolHead svg{width:18px;height:18px;stroke-width:1.7;flex:none;color:#c59aff}
+#station{position:relative;background:radial-gradient(ellipse at 0 0,#24183c88,transparent 60%),#0f0e14;border:1px solid #ffffff21;border-radius:22px}
+#station.drag{outline:3px dashed var(--accent)}
+#station.big{position:fixed;inset:0;z-index:50;overflow:auto;border:0;border-radius:0;padding:clamp(16px,4vw,60px);background:#0b0911}
+body:has(#station.big){overflow:hidden}
+#lab:has(.big){isolation:auto;z-index:50;transform:none;animation:none}
+#station.big .monitor{--screen:min(66vh,880px)}
+#station.working:after{content:"";position:absolute;left:50%;top:46%;height:34px;width:34px;border-radius:50%;border:3px solid #ffffff4a;border-top-color:white;box-shadow:0 0 0 14px #160b21ad;background:#160b21ad;animation:working .8s linear infinite}
+@keyframes working{to{transform:rotate(360deg)}}
+#station .workbench{border-radius:0;border-width:1px 0}
+#toolHead,#toolActions{padding:22px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 26px}
+#toolHead p,#toolActions p{font-size:13px}
+#toolHead strong{font-size:18px}
+#toolHead .toolButtons{grid-area:1/2/3/3}
+#toolActions span{font-size:12px;letter-spacing:.03em;color:#84e1cb}
+.toolButtons,#achievements,#shelf>div,.siteLinks{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.toolButtons button,#shelf button,#achievements span{font-size:12px;font-weight:700;padding:9px 13px;border:1px solid #ffffff24;border-radius:24px}
+.toolButtons button{cursor:pointer}
+#toolActions button:last-child{background:#30164f;border-color:#8b53c1}
+#shelf>div{margin-bottom:14px;font-size:13px}
+#shelf button{padding:6px 10px;color:#d4c5f2}
+#shelf strong{margin-right:8px}
+#achievements{margin-top:17px;color:#bcb7c9}
+#achievements .hit{border-color:#ffd292;color:#ffd292}
+#calendar label{display:flex;gap:15px;align-items:center;padding-top:14px}
+#calendar input{width:auto;margin:0}
+.original{filter:none!important}
+#noticeBar{display:block;text-align:center;font-size:13px;background:#481f76;padding:10px;color:white;margin:-14px auto 10px}
+.announced{padding-top:44px;scroll-padding-top:140px}
+.siteLinks{width:100%;font-size:13px;gap:16px}
+footer{line-height:1.7}
+#routeTitle{font:800 clamp(34px,4.6vw,72px)/1.08 Manrope;margin:25px 0 15px;transform:none;max-width:100%;letter-spacing:-.06em}
+.routeIntro{padding-top:150px}
+.routeIntro>p{max-width:740px}
+body[data-route]:not([data-route=""]){background:radial-gradient(ellipse 75vw 430px at 70% 0,#2e1459,transparent),#08080b}
+body[data-route]:not([data-route=""]) main{min-height:80vh;padding-bottom:66px}
+body:where([data-route]:not([data-route=""])) main>section{display:none!important}
+body:is([data-route="tool"],[data-route="creative-lab"]) #lab,body:is([data-route="products"],[data-route="services"]) #produk,body[data-route="daily"] #tips,body[data-route="about"] :is(#extra,#faq){display:block!important}
+body:is([data-route="about"],[data-route="contact"]) #tentang,body:is([data-route="contact"],[data-route="services"]) #projek{display:grid!important}
+body[data-route="services"] #projek{margin-top:45px}
+body[data-route="services"] #produk .heading,body[data-route="products"] #produk h2,body[data-route="daily"] #tips h2,body:is([data-route="tool"],[data-route="creative-lab"]) #lab .heading,body[data-route="contact"] #tentang>div:first-child{display:none}
+body[data-route="contact"] #tentang{display:block!important;margin-top:26px;padding:22px 0}
+body[data-route="contact"] #hubungi{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+body[data-route="contact"] #hubungi>*{margin:0}
+body[data-route="contact"] #hubungi h2{display:none}
+body[data-route="services"] #produk .cards{grid-template-columns:1fr}
+body[data-route="services"] article{display:grid;grid-template-columns:1fr 1fr;gap:12px 38px;padding:0 30px 0 0;align-content:center}
+body[data-route="services"] .art{grid-row:1/4;margin:0;align-self:center}
+body[data-route="services"] article h3{align-self:end;padding-top:18px}
+body[data-route="services"] article a{margin-top:0;align-self:start;padding-bottom:20px}
+body[data-route="services"] article p{margin:0}
+#directory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+#directory a{background:#14121ccc;border:1px solid #ffffff20;border-radius:13px;font-size:15px;font-weight:650;padding:18px}
+#directory a:after{content:'↗';margin-left:auto;color:#b996ed}
+#directory a:hover{background:#1c142b;border-color:#8d53e5}
+#notice{margin-top:28px}
+body[data-route=tool] #toolHead p{display:none}
+body[data-route=tool] #toolHead .toolButtons{grid-row:1}
+#routeDescription{max-width:640px}
+#labTabs button{cursor:pointer}
+@media(max-width:1000px){body[data-route=tool] #toolHead .toolButtons{grid-row:auto}}
+#notice:empty{display:none}
+#toast{z-index:90}
+#lab .params progress{width:100%}
+@media(max-width:1000px){
+#toolHead,#toolActions{grid-template-columns:1fr;gap:12px}
+#toolHead .toolButtons{grid-area:auto}
+}
+@media(max-width:700px){
+#labTabs button{padding:7px 11px;gap:6px;min-height:39px}
+#toolHead,#toolActions{padding:17px}
+.toolButtons button{padding:8px 10px;font-size:12px}
+#labGroups{gap:14px}
+#labGroups button{font-size:12px;min-height:32px}
+#station.big .monitor{--screen:35vh}
+.routeIntro{padding-top:108px}
+#directory{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#directory a{font-size:12px;padding:15px 9px;gap:6px}
+#directory a:after{display:none}
+body[data-route="services"] article{display:flex;padding:0 20px 20px}
+body[data-route="services"] .art{width:calc(100% + 40px)}
+body[data-route="services"] article h3{align-self:start;padding:0}
+body[data-route="services"] article a{padding-bottom:0}
+.siteLinks{justify-content:center}
+footer{text-align:center}
+}
+@media(prefers-reduced-motion:reduce){#station.working:after{animation:none}}
+
+.art-resume,.art-portfolio{display:grid;place-items:center;overflow:hidden;isolation:isolate}
+.art-resume{background:radial-gradient(ellipse at 65% 45%,#377783,#12333f 55%,#06181f)}
+.cvMock{position:absolute;top:12%;width:35%;height:105%;transform:rotate(12deg);background:#ebf1ed;color:#16373c;padding:5% 4%;box-shadow:-14px 10px #6cb9c5,-20px 16px 26px #001a29;border-radius:4px}
+.cvMock b{letter-spacing:.13em;font-size:clamp(10px,1.15vw,17px)}
+.cvMock i{display:block;height:15%;margin-top:10%;border-top:4px solid #1d5359;background:repeating-linear-gradient(#a2b9bd 0 2px,transparent 2px 6px)}
+.art-portfolio{background:radial-gradient(ellipse at 50% 100%,#a0537a,#472044 60%,#210f27)}
+.folioMock{position:absolute;top:15%;width:61%;height:79%;padding:3%;background:#18131d;border:1px solid #ffffff44;transform:rotate(-9deg);display:grid;grid-template-columns:1fr 1fr;gap:6%;grid-template-rows:24% 70%;box-shadow:9px 8px #ac578b,18px 16px 18px #1b071d;border-radius:5px}
+.folioMock b{grid-column:1/-1;font:normal clamp(16px,1.9vw,29px)/1 Anton;letter-spacing:.06em}
+.folioMock i{background:url(city.webp) 75% center/cover}
+.folioMock i:last-child{background-image:url(gold.webp)}
+.art-resume small,.art-portfolio small{z-index:1}
+.art-resume small:before{background:#80e7d5;box-shadow:none}
+.art-portfolio small:before{background:#ffa6cc;box-shadow:none}
+@media(min-width:901px){
+body[data-route="services"] #produk .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-route="services"] article{display:flex;padding:0 22px 24px;gap:12px}
+body[data-route="services"] .art{width:calc(100% + 44px)}
+body[data-route="services"] article h3{align-self:start;padding-top:4px}
+body[data-route="services"] article a{margin-top:auto;padding:8px 0 0}
+}

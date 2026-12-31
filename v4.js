@@ -1,12 +1,13 @@
 // The brief stays in this tab until the visitor chooses WhatsApp.
 function booking(){
   const form=one('#brief');
-  const steps=['Pilih servis|Select service','Butiran projek|Project details','Bajet & tarikh|Budget & date','Rujukan|References','Semak projek|Review project','WhatsApp'];
+  const steps=['Pilih servis|Select service','Butiran projek|Project details','Semak & hantar|Review & send'];
   const labels=['Servis|Service','Jenis video|Video type','Durasi|Duration','Platform','Bajet (RM)|Budget (RM)','Tarikh siap|Deadline','Pautan rujukan|Reference link','Nota|Notes'];
   let draft={step:0,values:{}};
   try{draft=JSON.parse(sessionStorage.getItem(storageKey+'brief'))||draft}catch{}
   const services=products.filter(p=>p.type==='service');
   if(!services.length){one('#projek').hidden=true;return}
+  if(draft.version!==43){draft.step=0;draft.version=43}
   let values=draft.values;
   const variants={
     video:['Jenis video|Video type','Durasi|Duration','Platform'],
@@ -47,20 +48,20 @@ function booking(){
   }
   function paint(focus=false){
     const n=draft.step;
-    const part=[[0],[1,2,3],[4,5],[6,7],[],[]][n];
+    const part=[[0],[1,2,3,4,5,6,7],[]][n];
     const field=i=>{
       const type=i===5?'date':i===6?'url':'text';
       let input=i===0?'<select>'+services.map(item=>'<option value="'+item.title+'">'+t(item.title)+'</option>').join('')+'</select>':i===7?'<textarea maxlength="500" rows="3"></textarea>':'<input type="'+type+'" maxlength="160" '+(i===1?'required pattern=".*\\S.*"':'')+'>';
       return '<label>'+t(labels[i])+(i===1?' *':'')+input+'</label>';
     };
-    form.innerHTML=`<div class="stepLine">0${n+1} / 06 <progress max="6" value="${n+1}"></progress></div><h3 tabindex="-1">${t(steps[n])}</h3>
-    ${n>0&&n<4?'<strong class="tag">'+t(values[0])+'</strong>':''}${part.map(field).join('')}${n>=4?'<pre></pre>':''}
-    <div class="row">${n?'<button type="button" id="back">← '+t('Kembali|Back')+'</button>':''}<button class="btn">${n===5?t('Buka WhatsApp|Open WhatsApp'):t('Seterusnya|Continue')} →</button></div>
+    form.innerHTML=`<div class="stepLine">0${n+1} / 03 <progress max="3" aria-label="Progress" value="${n+1}"></progress></div><h3 tabindex="-1">${t(steps[n])}</h3>
+    ${n===1?'<strong class="tag">'+t(values[0])+'</strong>':''}${part.map(field).join('')}${n===2?'<pre></pre>':''}
+    <div class="row">${n?'<button type="button" id="back">← '+t('Kembali|Back')+'</button>':''}<button class="btn">${n===2?t('Buka WhatsApp|Open WhatsApp'):t('Seterusnya|Continue')} →</button></div>
     <p>${t('Draf disimpan dalam tab ini.|Draft saved in this tab.')} <button type="button" id="erase">${t('Padam draf|Clear draft')}</button></p>`;
     const kind=services.find(p=>p.title===values[0])?.kind;
     if(n===1&&hints[kind])form.querySelector('label').insertAdjacentHTML('beforebegin','<p class="hint">'+t(hints[kind])+'</p>');
-    if(n===5)form.querySelector('pre').insertAdjacentHTML('beforebegin','<p class="hint">'+t('WhatsApp akan dibuka dengan draf ini. Semak butiran sebelum menekan Hantar.|WhatsApp will open with this draft. Check the details before pressing Send.')+'</p>');
-    if(n>=4)form.querySelector('pre').textContent=summary();
+    if(n===2)form.querySelector('pre').insertAdjacentHTML('beforebegin','<p class="hint">'+t('WhatsApp akan dibuka dengan draf ini. Semak butiran sebelum menekan Hantar.|WhatsApp will open with this draft. Check the details before pressing Send.')+'</p>');
+    if(n===2)form.querySelector('pre').textContent=summary();
     form.querySelectorAll('input,textarea,select').forEach((el,j)=>{
       const i=part[j];
       el.value=values[part[j]]||'';
@@ -76,13 +77,13 @@ function booking(){
     if(n)one('#back').onclick=()=>{draft.step--;save();paint(true)};
     one('#erase').onclick=()=>{
       if(!confirm(t('Padam semua butiran projek?|Clear all project details?')))return;
-      draft={step:0,values:{}};values=draft.values;choose(services[0]);save();paint(true);
+      draft={step:0,values:{},version:43};values=draft.values;choose(services[0]);save();paint(true);
     };
     if(focus)form.querySelector('h3').focus();
   }
   form.onsubmit=e=>{
     e.preventDefault();
-    if(draft.step<5){draft.step++;save();paint(true);return}
+    if(draft.step<2){draft.step++;save();paint(true);return}
     const msg=t('Hai EditorLab MY, saya ingin minta sebut harga.|Hi EditorLab MY, please quote for this project.')+'\n'+summary();
     logInteraction('whatsapp_click',services.find(p=>p.title===values[0])?.kind||'brief');
     window.open('https://wa.me/60168582124?text='+encodeURIComponent(msg),'_blank','noopener,noreferrer');

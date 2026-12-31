@@ -1,0 +1,27 @@
+// Shared by the static build and the browser.
+const growthPages=[
+ ['services/video-editing','Servis Editing Video|Video Editing','Susun rakaman menjadi video yang jelas dan menarik, daripada klip pendek untuk media sosial hingga video untuk YouTube.|Shape your footage into a clear story, from short social clips to YouTube videos.','video','Nyatakan platform dan durasi akhir. Sertakan pautan rujukan jika anda ada gaya suntingan tertentu.|Include the platform, final length and a reference link if you have a particular edit in mind.'],
+ ['services/resume','Penyediaan Resume|Resume Writing & Design','Tonjolkan pengalaman dan pencapaian paling relevan dengan jawatan yang anda mahukan.|Highlight experience and achievements most relevant to your target role.','resume','Nyatakan jawatan sasaran, pengalaman dan bahasa pilihan. Elakkan berkongsi maklumat peribadi yang sensitif.|Tell us the role, experience and language. Leave out sensitive personal information.'],
+ ['services/portfolio','Reka Bentuk Portfolio|Portfolio Design','Bina portfolio yang memperlihatkan cara anda menyelesaikan masalah, peranan anda dan hasil setiap projek.|Show how you solve problems, the role you played and what each project achieved.','portfolio','Kongsikan bidang, tujuan portfolio dan anggaran bilangan projek yang ingin dipaparkan.|Tell us your field, intended audience and how many projects you want to include.'],
+ ['links','EDITORLAB MY','BUILT FOR CREATORS.','bio'],
+ ['articles','Panduan Kreatif|Creative Guides','Teknik ringkas untuk suntingan, warna dan audio. Cuba terus pada projek seterusnya.|Practical editing, colour and audio techniques to try on your next project.','list'],
+ ['articles/j-cut','Cara guna J-cut dalam dialog|Using a J-cut in dialogue','Biarkan suara dari babak seterusnya masuk sebelum visual bertukar.|Let the next voice arrive before the picture changes.','read',
+ 'Asingkan audio daripada gambar|Separate sound and picture','Cari dua klip dialog. Kekalkan gambar orang pertama pada skrin dan tarik permulaan suara orang kedua beberapa bingkai ke kiri. Kekalkan kedudukan audio berbanding gambar asalnya supaya bibir tetap segerak.|Take two dialogue shots. Hold on the first speaker and extend the head of the next audio clip a few frames earlier. Trim the edge without sliding the audio out of sync.',
+ 'Tentukan masa potongan|Choose the cut point','Potong gambar apabila reaksi pendengar sudah jelas. Tonton semula tanpa melihat garis masa. Jika kedua-dua suara bertindih tanpa sengaja, pendekkan bahagian awal audio kedua.|Cut once the listener’s reaction reads clearly. Watch without looking at the timeline. Trim the incoming line if the voices overlap unintentionally.'],
+ ['articles/warna','Padankan warna antara dua klip|Match colour across shots','Gunakan satu klip sebagai rujukan sebelum menambah gaya warna.|Start with a reference shot before applying a look.','read',
+ 'Mulakan dengan cahaya|Start with exposure','Pilih bingkai rujukan dalam pencahayaan yang sama. Bandingkan tahap terang wajah dan kawasan bayang pada waveform. Laraskan dedahan dahulu supaya perbezaan cahaya tidak mengelirukan mata.|Choose a reference in similar lighting. Compare face brightness and shadows on the waveform. Adjust exposure before judging colour.',
+ 'Semak titik neutral|Check a neutral area','Cari permukaan kelabu atau putih yang tidak terlalu terang. Laraskan suhu dan tint sedikit demi sedikit. Mainkan kedua-dua klip secara bergilir untuk mengesan perubahan warna kulit.|Find a grey or white surface that is not clipped. Adjust temperature and tint gradually. Alternate shots to spot skin tone changes.'],
+ ['articles/audio','Jernihkan dialog di atas muzik|Make speech clearer over music','Pastikan kata-kata penting kedengaran walaupun pada pembesar suara telefon.|Keep key words audible even on a phone speaker.','read',
+ 'Seimbangkan suara dahulu|Balance speech first','Senyapkan muzik sementara. Samakan aras suara antara klip menggunakan clip gain dan dengar semula perkataan yang perlahan. Pastikan tiada puncak yang pecah.|Mute the music. Balance speech across clips with clip gain and listen for quiet phrases. Check peaks for clipping.',
+ 'Beri ruang untuk dialog|Make space for speech','Gunakan keyframe untuk merendahkan muzik sedikit sebelum dialog bermula. Naikkan semula selepas frasa terakhir dengan peralihan lembut. Uji pada telefon dengan volum rendah.|Use keyframes to lower music just before the dialogue starts. Ease it back up after the last phrase. Test on a phone at low volume.'],
+ ...[
+ ['resume-checklist','Resume Checklist','Semak kandungan resume sebelum dihantar.|Check your resume before sending.'],
+ ['portfolio-planner','Portfolio Planner','Susun projek pilihan dan hasilnya.|Organise selected projects and outcomes.'],
+ ['video-brief','Video Project Brief Generator','Sediakan ringkasan untuk editor video.|Prepare a brief for your video editor.'],
+ ['shot-list','Shot List Generator','Rancang urutan rakaman bagi setiap babak.|Plan coverage for each scene.'],
+ ['storyboard','Storyboard Planner','Lakar dan susun bingkai mengikut masa.|Sketch and arrange frames by duration.'],
+ ['idea','Content Idea Generator','Jana idea berdasarkan topik dan penonton.|Generate prompts for your topic and audience.'],
+ ['export-guide','Social Media Export Guide','Pilih format untuk melihat cadangan eksport.|Choose a format for export suggestions.']
+ ].map(([slug,name,desc])=>['creative-lab/'+slug,name,desc,'plan'])
+];
+if(typeof module!=='undefined')module.exports=growthPages;

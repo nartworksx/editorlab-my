@@ -1,4 +1,4 @@
-// Final Polish Edition. Keep commands local and usable with a keyboard.
+// Growth Edition. Keep commands local and usable with a keyboard.
 (()=>{
 const make=(tag,cls,text)=>{
   const node=document.createElement(tag);
@@ -34,6 +34,7 @@ for(const item of products){
   const isService=item.type==='service';
   add(item.title,isService?'Servis|Service':'Produk|Product',item.text,isService&&item.kind?pages('contact/?service='+encodeURIComponent(item.kind)+'#projek','#projek'):item.home||item.url);
 }
+if(onlineBuild)growthPages.forEach(([slug,name,desc,kind])=>add(name,kind==='plan'?'Creative Lab':kind==='bio'?'Link in Bio':t('Panduan & servis|Guides & services'),desc,pages(slug+'/')));
 catalog.forEach(([slug,name,desc],i)=>add(name,'Creative Lab',slug+' '+desc,toolURL(i)));
 for(const [slug,name] of Object.entries(localized))add(name,'Halaman|Page',slug,pages(slug+'/',Object.keys(sections).find(id=>sections[id]===slug)?'#'+Object.keys(sections).find(id=>sections[id]===slug):'#utama'));
 for(const item of window.dailyEntries){
@@ -110,11 +111,11 @@ function report(){
   const tool=catalog[labButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true')];
   const title=(route==='tool'||location.hash==='#lab'||station.classList.contains('big'))?t(tool[1]):document.title;
   const body=t('Halaman atau alat|Page or tool')+' — '+title+'\n\n'+t('Apa yang berlaku?|What happened?')+'\n\n'+t('Langkah untuk mengulang masalah|Steps to reproduce')+'\n';
-  location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · V4.2.2 · '+title)+'&body='+encodeURIComponent(body);
+  location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · V4.3.0 · '+title)+'&body='+encodeURIComponent(body);
 }
 action('Laporkan masalah|Report issue',report);
 const issue=make('button','issue',t('Laporkan masalah alat|Report a tool issue'));
-issue.onclick=()=>{const title=t(toolsList[labButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true')]);location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · '+title)+'&body='+encodeURIComponent(t('Alat|Tool')+' — '+title+'\nV4.2.2\n\n'+t('Apa yang berlaku?|What happened?'))};
+issue.onclick=()=>{const title=t(toolsList[labButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true')]);location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · '+title)+'&body='+encodeURIComponent(t('Alat|Tool')+' — '+title+'\nV4.3.0\n\n'+t('Apa yang berlaku?|What happened?'))};
 one('#fullLab').after(issue);
 action('Padam data tempatan|Clear local data',()=>{
   if(!confirm(t('Padam pilihan bahasa, kegemaran, sejarah alat, rekod bacaan, cabaran dan draf projek dalam tab ini? Halaman akan dimuat semula. Fail muat turun dan cache luar talian dikekalkan.|Remove language, favourites, tool history, reading streaks, challenges and project drafts in this tab? The page will reload. Downloads and offline cache are kept.')))return;

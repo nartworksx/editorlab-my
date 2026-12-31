@@ -1,0 +1,79 @@
+/* Growth Edition */
+.gLinks,.gLinks a,.gLinks button,.direct{display:flex;align-items:center;flex-wrap:wrap;gap:10px 20px;font-weight:750}
+.direct,.gShare,.gLinks a:not(.btn){color:#ceb1ff;font-size:14px;min-height:44px}
+#produk article .gLinks{margin-top:auto;align-self:stretch;padding:8px 0 18px}
+#produk article .gLinks a{padding:0;margin:0;font-size:14px}
+#produk article .gLinks a:first-child{color:inherit}
+body[data-route="services"] article:has(.gLinks){grid-template-rows:auto auto auto}
+#brief .hint{grid-column:1/-1}
+#brief label{width:100%}
+.growth{margin-top:36px;line-height:1.7}
+.growth p{max-width:68ch;margin:16px 0 28px}
+.growth h2{font-size:clamp(23px,3vw,34px);margin-top:32px;letter-spacing:-.04em;line-height:1.2}
+.growthGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:14px;margin:22px 0 18px}
+.growthGrid a,.planner,.gOutput,body[data-route="links"] #growth a{padding:24px;border-radius:18px;border:1px solid #ffffff24;background:linear-gradient(130deg,#1a1527,#100f17);color:#fff}
+.growthGrid a{display:grid;align-content:start;gap:7px}
+.growthGrid span{font-size:14px;color:#cdc7dc}
+.growthGrid a:hover,body[data-route="links"] #growth a:hover{border-color:#b480ff;background:#23163c}
+.serviceIntro{position:relative;padding-right:38%}
+.serviceIntro #routeTitle{font-size:clamp(38px,4.4vw,74px);line-height:1.12}
+.serviceArt{position:absolute;right:0;bottom:0;width:38%;overflow:hidden;border-radius:24px}
+.serviceArt .art{margin:0;width:100%;height:auto;aspect-ratio:1.6}
+.serviceArt small{display:none}
+.reading{max-width:780px}
+body[data-route="links"] :is(.routeIntro,#growth){max-width:535px;text-align:center}
+body[data-route="links"] .routeIntro img{width:84px;margin:auto;display:block}
+body[data-route="links"] :is(#backHome,#notice){display:none}
+body[data-route="links"] #routeTitle{font-size:38px;margin:16px auto}
+body[data-route="links"] #growth a{display:flex;justify-content:space-between;margin:9px 0;padding:15px 22px;font-weight:800}
+body[data-route="links"] #growth a:after{content:'↗';color:#c9adff}
+body[data-route="links"] #growth button,.planner button,.gQR button{margin:12px}
+.planner,.gOutput{max-width:850px}
+.planner label{display:grid;gap:6px;margin:12px 0;font-weight:700}
+.planner :is(input:not([type="checkbox"]),textarea,select){width:100%;background:#0c0b11;color:#fff;border:1px solid #ffffff42;padding:12px;border-radius:12px;min-width:0;font:inherit}
+.planner .check{display:flex;align-items:center;gap:12px;cursor:pointer}
+.planner input[type=checkbox]{order:-1;width:22px;height:22px;flex-shrink:0;accent-color:#8a49ed}
+.planner progress{width:100%;accent-color:#a26aff}
+.planner fieldset{min-width:0;margin:0 0 16px;border:1px solid #ffffff32;border-radius:14px}
+.planner canvas{display:block;width:100%;max-width:640px;touch-action:none;cursor:crosshair}
+.gOutput{white-space:pre-wrap;overflow-wrap:anywhere;font:600 16px/1.75 Manrope;border-left:3px solid #ad79ff}
+.gQR{text-align:center;max-width:min(420px,94vw);overflow-wrap:anywhere}
+.gQR canvas{width:min(100%,270px);height:auto;margin:14px auto}
+.gQR .btn{margin:15px auto}
+.growthGrid figure{margin:0}
+.growthGrid :is(img,video){max-width:100%}
+html.day,html.day body{background:#f7f5fb;color:#1c162b}
+.day :is(header,.hero,.bar,nav,#dock,.tip,.feature,#station,.workbench,#brief,.palette,.policy,#toast,.toTop,#splash,.planner,.gOutput,.growthGrid a){color:#fbf9ff}
+.day :is(footer,.block,#faq,#projek,.info,details){border-color:#d7cfe5}
+.day #produk article:not(.feature){background:white;color:#20172e;box-shadow:0 8px 30px #33114a12}
+.day :is(.projectIntro,#tentang,.routeIntro,.growth,#faq,#produk article:not(.feature)) p{color:#493e57}
+.day :is(.direct,#backHome,#fullLab,#faq summary,.projectIntro .label,#tentang .tag,.serviceIntro .gShare,.gLinks a:not(.btn),#produk article:not(.feature) .gShare,.reading .gShare){color:#6522a4}
+.day :is(footer,footer a,footer button){color:#48365e}
+.day :is(#directory a,.filters button,#labGroups button,#labTabs button,#shelf button,.controls button,#achievements button,#challenge button,#library button){background-color:#261c38;color:white}
+.day .filters button[aria-pressed=true]{background:#7027bd}
+.day .serviceIntro .btn,.day .growth .btn,.day #hubungi .btn{color:white}
+@media(max-width:880px){
+ .serviceIntro{padding-right:0}
+ .serviceArt{position:relative;width:100%;margin-top:22px;max-width:520px}
+ .serviceArt .art{aspect-ratio:2}
+ .planner,.gOutput{padding:16px}
+ .gLinks{gap:6px 14px}
+ #growth .gLinks button{min-height:44px}
+}
+
+html.day body[data-route]{background:radial-gradient(ellipse 75vw 430px at 70% 0,#e5d9fa,transparent),#f7f5fb}
+.day .utilities button,.day .issue,.day #tentang a:not(.btn),.day footer a,.day #faq details[open] summary{color:#552491}
+.day .feature .gShare{color:#e7cdff}
+.day #brief p,.day #brief pre{color:#eae6f4}
+.day .art small,.day #station button,.day .workbench label,.day .tool button,.day #results button{color:white}
+.day .hero .social,.day .bar,.day #dock{color:white}
+.day #tentang .social img{filter:brightness(.18)}
+.day #brief .tag{color:#dcc0ff}
+.serviceIntro .gLinks{margin-top:22px}
+.serviceIntro #notice:empty{display:none}
+.gLinks button,.gLinks a{min-height:44px}
+#produk article .gLinks{gap:2px 14px;padding-bottom:10px}
+#produk article .gLinks a svg{display:none}
+body[data-route="links"] #growth{padding-bottom:45px}
+body[data-route="links"] #dock{display:none}
+@media(max-width:520px){.serviceIntro .gLinks .btn{width:100%;justify-content:center}.serviceIntro .gLinks{justify-content:space-between;gap:6px 12px}}

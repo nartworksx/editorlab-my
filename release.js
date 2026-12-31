@@ -1,6 +1,8 @@
 const sections={utama:'',produk:'products',servis:'services',lab:'creative-lab',tips:'daily',tentang:'about',projek:'contact'};
 const localized={products:'Produk|Products',services:'Servis kreatif|Creative services','creative-lab':'Creative Lab',daily:'EditorLab Daily',about:'Tentang kami|About us',contact:'Hubungi kami|Contact us',privacy:'Privasi|Privacy',terms:'Syarat penggunaan|Terms of use'};
 const key=route==='tool'?'creative-lab':route;
+const growthPage=growthPages.find(p=>p[0]===route);
+if(growthPage)localized[route]=growthPage[1];
 if(onlineBuild){
   all('nav a,#dock a,.brand,.bar a.btn,#produk article a[href="#projek"]').forEach(a=>{
     const id=a.hash.slice(1);
@@ -16,7 +18,7 @@ if(onlineBuild){
   if(route){
     const current=t(route==='tool'?catalog[initialTool][1]:localized[route]);
     if(en){
-      const desc=route==='tool'?catalog[initialTool][2]:({products:'Explore software and digital products for creators.',services:'Choose video editing, resume writing or portfolio design to request a quote.','creative-lab':'15 tools for image, video, audio, social and editing workflows.',daily:'365 practical editing tips and daily exercises.',about:'Meet EditorLab MY and get in touch.',contact:'Contact EditorLab MY or prepare a project brief.',privacy:'How files and preferences are handled.',terms:'Using the tools and requesting a quote.'})[route];
+      const desc=growthPage?growthPage[2]:route==='tool'?catalog[initialTool][2]:({products:'Explore software and digital products for creators.',services:'Choose video editing, resume writing or portfolio design to request a quote.','creative-lab':'22 tools for image, video, audio, social and editing workflows.',daily:'365 practical editing tips and daily exercises.',about:'Meet EditorLab MY and get in touch.',contact:'Contact EditorLab MY or prepare a project brief.',privacy:'How files and preferences are handled.',terms:'Using the tools and requesting a quote.'})[route];
       one('#routeDescription').textContent=t(desc);
     }
     document.title=current+' — EditorLab MY';
@@ -71,7 +73,7 @@ if(site.theme.visual){
     if(!scene){sky.classList.add('overlay');sky.src='sky.mp4';motion()}
   }));
 }
-one('footer span').innerHTML='EDITORLAB MY © '+new Date().getFullYear()+' · V4.2.2<br>Designed in Malaysia. Built for creators everywhere.';
+one('footer span').innerHTML='EDITORLAB MY © '+new Date().getFullYear()+' · V4.3.0<br>Designed in Malaysia. Built for creators everywhere.';
 one('#tentang p').insertAdjacentHTML('beforebegin','<strong class="tag">Create. Edit. Elevate.</strong>');
 if(!route&&onlineBuild){
   const block=document.createElement('div');block.className='siteLinks';

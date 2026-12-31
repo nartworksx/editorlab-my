@@ -1,0 +1,65 @@
+/* Creator Experience */
+.settings44{display:grid;place-items:center;min-width:34px;height:40px}
+.settings44 svg{width:18px}
+.preferences{min-width:min(370px,90vw)}
+.preferences label{display:flex;justify-content:space-between;margin:25px 0;align-items:center}
+.preferences input{width:21px;height:21px;accent-color:#8d4be7}
+.preferences .btn{margin-top:16px}
+.briefLinks,.projectActions,.readingMeta,.crumbs,.toolFilters,.bioActions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.briefLinks,.projectActions,.readingMeta{margin:14px 0}
+#brief .briefLinks{margin:0}
+.briefLinks>*,.projectActions button,.readingMeta button,.bioActions button,.resume44{border-radius:32px;border:1px solid #ae8cdd66;background:#21183a;color:#efe8ff;min-height:42px;padding:10px 16px;font-size:14px;font-weight:700}
+.briefLinks>*:hover,.projectActions button:hover,.readingMeta button:hover,.bioActions button:hover,.resume44:hover{background:#4d2782;color:white}
+.briefLinks button[aria-pressed=true],.readingMeta button[aria-pressed=true]{background:#7035c7}
+.planStatus{display:block;margin:16px 0;font-size:14px}
+.crumbs{font-size:14px;font-weight:650;line-height:1.5}
+.crumbs>:not(:first-child):before{content:'/';margin-right:10px;opacity:.6}
+.crumbs a{color:#c79dff}
+.day .crumbs a{color:#55228c}
+.crumbs #backHome{margin:0;font-size:inherit}
+#lab.compactLab>:not(.heading,.featuredTools){display:none!important}
+.compactLab .heading{justify-content:flex-start;flex-wrap:wrap}
+.compactLab .heading .label{margin-right:auto}
+#lab #demo{height:44px;font-size:14px;gap:9px;background:#1f1533;color:#fff;border:1px solid #b490ed77}
+body[data-route="creative-lab"] #demo{margin-top:16px;background:#21183a;color:white;font-size:14px;height:44px}
+.resume44{margin-bottom:14px;display:inline-block}
+.featuredTools .growthGrid a{display:flex;flex-direction:column;align-items:start;gap:10px;line-height:1.55}
+.featuredTools .growthGrid a:before{content:'01';font:30px Anton;color:#d5aaff}
+.featuredTools .growthGrid a:nth-child(2):before{content:'02';color:#84e3dc}
+.featuredTools .growthGrid a:nth-child(3):before{content:'03';color:#ffb3dd}
+.toolFilters input,.toolFilters select{font:inherit;font-size:16px;border-radius:14px;background:#191625;color:white;border:1px solid #ffffff42;padding:15px 18px;min-width:0;max-width:100%}
+.toolFilters input{flex:1 1 220px}
+.toolFilters input::placeholder{color:#c8bfd6}
+.resultCount{font-size:14px;font-weight:700;padding-inline:8px}
+body[data-route="creative-lab"] #growth .growthGrid{grid-template-columns:repeat(auto-fit,minmax(min(255px,100%),1fr));gap:10px}
+body[data-route="creative-lab"] #growth .growthGrid a{padding:16px;font-size:15px;line-height:1.5}
+body[data-route="links"]{isolation:isolate;position:relative}
+body[data-route="links"]:before{content:'';position:absolute;z-index:-1;pointer-events:none;inset:0;background:radial-gradient(ellipse 36% 38% at 12% 28%,#9646fa36,transparent),radial-gradient(ellipse 38% 40% at 86% 55%,#5c47f73b,transparent)}
+@media(prefers-reduced-motion:no-preference){body[data-route="links"]:before{animation:bioLight 8s ease-in-out infinite alternate}}
+@keyframes bioLight{to{background-position:0 130px,0 -100px;opacity:.48}}
+body[data-route="links"] #growth a{align-items:center;justify-content:flex-start;gap:14px}
+body[data-route="links"] #growth a:after{margin-left:auto}
+body[data-route="links"] #growth img{width:23px;height:23px}
+body[data-route="links"] #growth .bioFeature{min-height:120px;background:linear-gradient(95deg,#160f29 5%,#25153bd4 47%,#06011352),url(studio.webp) 70% center/cover;font-size:20px;text-align:left}
+body[data-route="links"] #growth .bioFeature img{width:42px;height:42px}
+body[data-route="links"] #growth .bioChat{background:#0a674c;border-color:#40eca969}
+body[data-route="links"] #growth .bioChat:after{color:white}
+body[data-route="links"] #growth .bioActions{margin-top:18px;justify-content:center}
+body[data-route="links"] #growth .bioActions button{margin:0}
+.calm *,.calm *:before,.calm *:after,.calm body:before{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.calm{scroll-behavior:auto}
+.calm #splash{display:none!important}
+.day .bar{background:#181324f2}
+@media(min-width:881px) and (max-width:1100px){.bar nav{gap:10px;font-size:12px}.bar{padding-inline:10px;width:97%}.bar .btn{padding-inline:10px}.brand{font-size:16px}}
+@media(max-width:460px){.bar .btn{display:none}.openSearch{margin-left:auto}.bar{gap:4px}.actions .btn{font-size:13px;padding-inline:12px}.compactLab .heading .label{display:none}.compactLab .heading{justify-content:space-between}.compactLab #demo{padding-inline:12px}.growth .planner button{margin:8px}.toolFilters select{flex:1}.gLinks .btn{padding-inline:16px}.crumbs{font-size:13px}}
+@media(max-width:355px){.actions .btn{font-size:12px;padding-inline:10px}.actions svg{display:none}.settings44{min-width:28px}.bar{gap:0}}
+@media(min-width:1900px){.hero{max-width:2200px;margin:auto}.hero .wrap,.wrap{max-width:1390px}}
+
+body[data-route="links"] .crumbs{display:none}
+body[data-route="links"] #growth a:not(.bioFeature) img{filter:brightness(0) invert(1)}
+@media(max-width:640px){
+ .toolFilters input{flex-basis:100%;width:100%}
+ .toolFilters select{flex:1 1 170px}
+ .resultCount{padding:0}
+}
+@media(max-width:460px){body[data-route^="services/"] .serviceIntro .btn{min-height:48px}}

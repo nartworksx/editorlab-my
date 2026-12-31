@@ -111,14 +111,14 @@ function report(){
   const tool=catalog[labButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true')];
   const title=(route==='tool'||location.hash==='#lab'||station.classList.contains('big'))?t(tool[1]):document.title;
   const body=t('Halaman atau alat|Page or tool')+' — '+title+'\n\n'+t('Apa yang berlaku?|What happened?')+'\n\n'+t('Langkah untuk mengulang masalah|Steps to reproduce')+'\n';
-  location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · V4.3.0 · '+title)+'&body='+encodeURIComponent(body);
+  location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · V4.4.0 · '+title)+'&body='+encodeURIComponent(body);
 }
 action('Laporkan masalah|Report issue',report);
 const issue=make('button','issue',t('Laporkan masalah alat|Report a tool issue'));
-issue.onclick=()=>{const title=t(toolsList[labButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true')]);location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · '+title)+'&body='+encodeURIComponent(t('Alat|Tool')+' — '+title+'\nV4.3.0\n\n'+t('Apa yang berlaku?|What happened?'))};
+issue.onclick=()=>{const title=t(toolsList[labButtons.findIndex(b=>b.getAttribute('aria-pressed')==='true')]);location.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent('EditorLab MY · '+title)+'&body='+encodeURIComponent(t('Alat|Tool')+' — '+title+'\nV4.4.0\n\n'+t('Apa yang berlaku?|What happened?'))};
 one('#fullLab').after(issue);
 action('Padam data tempatan|Clear local data',()=>{
-  if(!confirm(t('Padam pilihan bahasa, kegemaran, sejarah alat, rekod bacaan, cabaran dan draf projek dalam tab ini? Halaman akan dimuat semula. Fail muat turun dan cache luar talian dikekalkan.|Remove language, favourites, tool history, reading streaks, challenges and project drafts in this tab? The page will reload. Downloads and offline cache are kept.')))return;
+  if(!confirm(t('Padam pilihan bahasa, kegemaran, sejarah alat, rekod bacaan, cabaran, projek Creative Lab dan draf projek dalam tab ini? Halaman akan dimuat semula. Fail muat turun dan cache luar talian dikekalkan.|Remove language, favourites, tool history, reading streaks, challenges, Creative Lab projects and project drafts in this tab? The page will reload. Downloads and offline cache are kept.')))return;
   try{
     for(const k of Object.keys(localStorage))if(k.startsWith(storageKey))localStorage.removeItem(k);
     sessionStorage.removeItem(storageKey+'brief');
@@ -137,7 +137,7 @@ if(site.updates?.length){
 document.addEventListener('click',e=>{
   const btn=e.target.closest('#save,#favTool,#challenge button,#copy,#sendTool,#swatches button,a[download],#toolActions button');
   if(!btn)return;
-  if(!reduced.matches)btn.animate([{transform:'scale(.94)'},{transform:'scale(1.035)'},{transform:'none'}],{duration:260});
+  if(!document.documentElement.classList.contains('calm')&&!reduced.matches)btn.animate([{transform:'scale(.94)'},{transform:'scale(1.035)'},{transform:'none'}],{duration:260});
   if(btn.matches('a[download]'))notify('Muat turun dimulakan.|Download started.');
   if(btn.matches('#save,#favTool')&&btn.getAttribute('aria-pressed')==='true'&&one('#toast').hidden)notify('Disimpan dalam kegemaran.|Added to favourites.');
 });

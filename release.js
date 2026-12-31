@@ -1,6 +1,6 @@
 const sections={utama:'',produk:'products',servis:'services',lab:'creative-lab',tips:'daily',tentang:'about',projek:'contact'};
 const localized={products:'Produk|Products',services:'Servis kreatif|Creative services','creative-lab':'Creative Lab',daily:'EditorLab Daily',about:'Tentang kami|About us',contact:'Hubungi kami|Contact us',privacy:'Privasi|Privacy',terms:'Syarat penggunaan|Terms of use'};
-const key=route==='tool'?'creative-lab':route;
+const key=route==='tool'?'creative-lab':route.startsWith('articles')?'daily':route.split('/')[0];
 const growthPage=growthPages.find(p=>p[0]===route);
 if(growthPage)localized[route]=growthPage[1];
 if(onlineBuild){
@@ -73,7 +73,7 @@ if(site.theme.visual){
     if(!scene){sky.classList.add('overlay');sky.src='sky.mp4';motion()}
   }));
 }
-one('footer span').innerHTML='EDITORLAB MY © '+new Date().getFullYear()+' · V4.3.0<br>Designed in Malaysia. Built for creators everywhere.';
+one('footer span').innerHTML='EDITORLAB MY © '+new Date().getFullYear()+' · V4.4.0<br>Designed in Malaysia. Built for creators everywhere.';
 one('#tentang p').insertAdjacentHTML('beforebegin','<strong class="tag">Create. Edit. Elevate.</strong>');
 if(!route&&onlineBuild){
   const block=document.createElement('div');block.className='siteLinks';

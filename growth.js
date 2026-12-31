@@ -15,26 +15,22 @@ function share(parent,title,url){
  },'gShare');
 }
 const utilities=one('.utilities');
-function applyTheme(light){
- document.documentElement.classList.toggle('day',light);
- toggle.textContent=t(light?'☾ Tema gelap|☾ Dark theme':'☀ Tema cerah|☀ Light theme');
- one('meta[name="theme-color"]').content=light?'#f7f5fb':'#0b0712';
-}
-const toggle=button(utilities,'',()=>{const light=!document.documentElement.classList.contains('day');put('theme',light?'day':'night');applyTheme(light)});
-applyTheme(get('theme')==='day');
-function qr(){
+creatorSettings(utilities,make,button);
+function qr(liveURL){
+ const destination=typeof liveURL==='string'?liveURL:live;
  const dialog=make('dialog',document.body,'','policy gQR');
- make('h2',dialog,'EDITORLAB MY');const code=qrcode(0,'M');code.addData(live);code.make();
+ make('h2',dialog,'EDITORLAB MY');const code=qrcode(0,'M');code.addData(destination);code.make();
  const n=code.getModuleCount(),c=make('canvas',dialog);c.width=c.height=(n+8)*18;
  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.fillStyle='#100721';
  for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(code.isDark(i,j))ctx.fillRect((j+4)*18,(i+4)*18,18,18);
- make('p',dialog,live);
- link(dialog,'Muat turun PNG|Download PNG',c.toDataURL(),'btn').download='EditorLab-MY-QR.png';
+ make('p',dialog,destination);
+ link(dialog,'Muat turun PNG|Download PNG',c.toDataURL(),'btn').download=destination===live?'EditorLab-MY-QR.png':'EditorLab-Bio-QR.png';
  button(dialog,'Tutup|Close',()=>dialog.close());dialog.onclose=()=>dialog.remove();dialog.showModal();
 }
 button(utilities,'Kod QR|QR code',qr);
 link(one('.projectIntro'),'WhatsApp Terus ↗|Direct WhatsApp ↗',wa,'direct');
 if(!onlineBuild)return;
+creatorUI({make,link,button,live,share,qr});
 link(utilities,'Link in Bio','links/');link(utilities,'Panduan|Guides','articles/');
 const plans=growthPages.filter(p=>p[3]==='plan');
 const guides=growthPages.filter(p=>p[3]==='read');
@@ -55,13 +51,10 @@ all('#produk article').forEach((el,i)=>{
 const hub=one('#growth');
 if(hub)hub.replaceChildren();
 if(route==='services')hub.hidden=true;
-if(route==='creative-lab'||!route){
- const host=route?hub:make('div',one('#lab'),'','growth');
- make('h2',host,'Perancangan kreatif|Creative planning');grid(host,plans);
-}
+if(route==='creative-lab'||!route)toolDirectory({make,link,button,grid,plans,hub});
 if(!route||route==='daily'){
  const host=make('div',one('#tips'),'','growth');
- make('h2',host,'Panduan Kreatif|Creative Guides');grid(host,guides);
+ make('h2',host,'Panduan Kreatif|Creative Guides');grid(host,guides.slice(0,3));link(host,'Semua panduan ↗|All guides ↗','articles/','direct');
 }
 if(growthPage){
  const [slug,name,desc,kind,...parts]=growthPage;
@@ -78,18 +71,21 @@ if(growthPage){
   for(const [q,a,id] of site.faq.filter(f=>f[2]===kind||f[0].startsWith('Bagaimana nak dapatkan'))){
    const d=make('details',hub);make('summary',d,q);make('p',d,a);
   }
+  for(const pack of site.packages?.[kind]||[]){
+   if(pack.name&&pack.price&&!pack.hidden){make('h3',hub,pack.name);make('p',hub,pack.price)}
+  }
   grid(hub,[plans[{video:2,resume:0,portfolio:1}[kind]]]);
   link(hub,'← Semua servis|← All services','services/','direct');
  }else if(kind==='plan'){planner(hub,slug.split('/')[1]);link(hub,'← Creative Lab','creative-lab/','direct')}
  else if(kind==='read'){
   hub.classList.add('reading');
   for(let i=0;i<parts.length;i+=2){make('h2',hub,parts[i]);make('p',hub,parts[i+1])}
-  share(hub,name,live+slug+'/');grid(hub,guides.filter(p=>p!==growthPage));link(hub,'← EditorLab Daily','daily/','direct');
- }else if(kind==='list')grid(hub,guides);
+  readingTools(hub,growthPage,make,button);share(hub,name,live+slug+'/');make('h2',hub,'Panduan berkaitan|Related guides');grid(hub,guides.filter(p=>p!==growthPage).sort((a,b)=>relatedRank(slug,b[0])-relatedRank(slug,a[0])).slice(0,2));link(hub,'← EditorLab Daily','daily/','direct');
+ }else if(kind==='list'){grid(hub,guides);savedGuides(hub,guides,button)}
  else if(kind==='bio'){
   const img=make('img');img.alt='';img.src='icon192.png';intro.prepend(img);
   for(const [label,url] of [['EditorLab MY Studio',site.products[0].url],['Servis kreatif|Creative services','services/'],['Creative Lab','creative-lab/'],['EditorLab Daily','daily/'],['WhatsApp',wa],...Object.entries(site.social)])if(url)link(hub,label,url);
-  share(hub,name,live+'links/');button(hub,'Kod QR laman|Website QR',qr);
+  enhanceBio(hub,{make,link,button,share,live,qr});
  }
 }
 if(site.comparisons?.length){
@@ -115,7 +111,7 @@ function planner(host,slug){
  }
  const result=make('pre',host,'','gOutput');result.setAttribute('aria-live','polite');
  const actions=make('div',host,'','gLinks');
- let render,frames=[];
+ let render,frames=[],offset=0,addFrame,ready=false,persist;
  if(slug==='resume-checklist'){
   const items=['Jawatan sasaran jelas|Clear target role','Maklumat hubungan terkini|Contact details are current','Kemahiran relevan dengan iklan|Skills match the job','Pencapaian disokong contoh|Achievements have examples','Tarikh kerja konsisten|Consistent dates','Pautan boleh dibuka|Working links','Ejaan disemak|Spelling checked','PDF mudah dibaca di telefon|PDF reads well on mobile'];
   const checks=items.map(s=>field(box,s,'checkbox'));
@@ -125,7 +121,7 @@ function planner(host,slug){
   const choice=field(box,'Format','select',['Reels / TikTok / Shorts','YouTube 16:9','Feed 4:5','Feed 1:1']);
   render=()=>choice.value+' · '+['1080 × 1920 (9:16)','1920 × 1080 (16:9)','1080 × 1350 (4:5)','1080 × 1080 (1:1)'][choice.selectedIndex]+'\nMP4 · H.264 · AAC 48 kHz\n'+t('Cadangan permulaan untuk video SDR. Ikut kadar bingkai asal. Semak sari kata, audio dan potongan pada peranti sasaran sebelum siaran.|Starting point for SDR video. Match the source frame rate. Check captions, sound and cropping on your target device.');
  }else if(slug==='idea'||slug==='shot-list'){
-  const idea=slug==='idea',topic=field(box,idea?'Topik|Topic':'Babak|Scene'),target=field(box,idea?'Penonton|Audience':'Subjek|Subject');let offset=0;
+  const idea=slug==='idea',topic=field(box,idea?'Topik|Topic':'Babak|Scene'),target=field(box,idea?'Penonton|Audience':'Subjek|Subject');
   button(box,idea?'Idea lain|More ideas':'Variasi rakaman|Change shots',()=>{offset++;refresh()},'btn');
   render=()=>{
    const a=topic.value.replaceAll('|','/').trim()||t(idea?'editing video|video editing':'di studio|in the studio'),b=target.value.replaceAll('|','/').trim()||t(idea?'pemula|beginners':'editor|editor');
@@ -141,6 +137,7 @@ function planner(host,slug){
   const board=slug==='storyboard',rows=make('div',box);
   const labels=board?['Babak|Scene','Saat|Seconds','Aksi & audio|Action & sound']:['Projek|Project','Peranan|Role','Cabaran & hasil|Challenge & outcome'];
   function add(){
+   if(frames.length>=60){notify("Had 60 bahagian.|Limit of 60 entries.");return}
    const row=make('fieldset',rows);const legend=make('legend',row);
    const fields=labels.map((s,i)=>field(row,s,i===2?'area':board&&i===1?'number':'text'));
    const frame={row,legend,fields};frames.push(frame);
@@ -151,7 +148,7 @@ function planner(host,slug){
     function pos(e){const r=c.getBoundingClientRect();return [(e.clientX-r.left)*640/r.width,(e.clientY-r.top)*360/r.height]}
     c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);ctx.beginPath();ctx.moveTo(...pos(e))};
     c.onpointermove=e=>{if(c.hasPointerCapture(e.pointerId)){ctx.lineTo(...pos(e));ctx.stroke()}};
-    button(row,'Kosongkan lakaran|Clear drawing',clear);
+    c.onlostpointercapture=()=>refresh();button(row,'Kosongkan lakaran|Clear drawing',()=>{if(confirm(t('Kosongkan lakaran ini?|Clear this drawing?'))){clear();refresh()}});
     button(row,'PNG',()=>{const a=link(null,'',c.toDataURL());a.download='frame-'+(frames.indexOf(frame)+1)+'.png';a.click()});
    }
    button(row,'↑ Naik|↑ Move up',()=>{const i=frames.indexOf(frame);if(i>0){rows.insertBefore(row,frames[i-1].row);frames.splice(i,1);frames.splice(i-1,0,frame);refresh()}});
@@ -163,12 +160,13 @@ function planner(host,slug){
    if(board)seconds+=Math.max(1,Number(fields[1].value)||1);
    return (board?start+'–'+seconds+'s':(i+1)+'.')+' '+fields.map(f=>f.value.trim()||'—').join(' · ');
   }).join('\n')};
-  button(box,board?'+ Babak|+ Scene':'+ Projek|+ Project',add,'btn');add();
+  addFrame=add;button(box,board?'+ Babak|+ Scene':'+ Projek|+ Project',add,'btn');add();
  }
- function refresh(){result.textContent=render()}
+ function refresh(){result.textContent=render();if(ready)persist()}
  box.oninput=refresh;box.onchange=refresh;refresh();
  button(actions,'Salin|Copy',async()=>{try{await navigator.clipboard.writeText(result.textContent);notify('Disalin|Copied')}catch{prompt(t('Salin|Copy'),result.textContent)}});
  button(actions,'Muat turun TXT|Download TXT',()=>{const url=URL.createObjectURL(new Blob([result.textContent],{type:'text/plain;charset=utf-8'}));const a=link(null,'',url);a.download=slug+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)},'btn');
- make('p',host,'Simpan teks dan lakaran sebelum keluar atau menukar bahasa. Input hanya berada pada halaman ini.|Save text and sketches before leaving or switching languages. Inputs stay on this page only.');
+ persist=projectFiles({box,host,actions,slug,make,button,frames,addFrame,result,getOffset:()=>offset,setOffset:n=>offset=n,render:()=>{result.textContent=render()}});
+ ready=true;
 }
 })();

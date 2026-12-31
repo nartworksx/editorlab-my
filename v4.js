@@ -61,7 +61,26 @@ function booking(){
     const kind=services.find(p=>p.title===values[0])?.kind;
     if(n===1&&hints[kind])form.querySelector('label').insertAdjacentHTML('beforebegin','<p class="hint">'+t(hints[kind])+'</p>');
     if(n===2)form.querySelector('pre').insertAdjacentHTML('beforebegin','<p class="hint">'+t('WhatsApp akan dibuka dengan draf ini. Semak butiran sebelum menekan Hantar.|WhatsApp will open with this draft. Check the details before pressing Send.')+'</p>');
-    if(n===2)form.querySelector('pre').textContent=summary();
+    if(n===2){
+      form.querySelector('pre').textContent=summary();
+      const opts=document.createElement('div');opts.className='briefLinks';
+      const copy=document.createElement('button');copy.type='button';copy.textContent=t('Salin ringkasan|Copy brief');
+      copy.onclick=async()=>{try{await navigator.clipboard.writeText(summary());notify('Ringkasan disalin.|Brief copied.')}catch{prompt(t('Salin|Copy'),summary())}};
+      const mail=document.createElement('a');mail.textContent=t('E-mel pertanyaan ↗|Email enquiry ↗');
+      mail.href='mailto:editorlabmy@gmail.com?subject='+encodeURIComponent(t(values[0]))+'&body='+encodeURIComponent(summary());
+      opts.append(copy,mail);form.querySelector('pre').after(opts);
+    }
+    if(n===1){
+      const budget=form.querySelectorAll('input')[3],date=form.querySelector('input[type=date]');
+      budget.inputMode='text';budget.placeholder=t('Contoh 500 atau belum pasti|Example 500 or undecided');
+      const shortcuts=document.createElement('div');shortcuts.className='briefLinks';
+      for(const days of [7,14,30]){
+        const option=document.createElement('button');option.type='button';option.textContent='+'+days+t(' hari| days');
+        option.onclick=()=>{date.value=new Date(Date.now()+28800000+days*86400000).toISOString().slice(0,10);date.dispatchEvent(new Event('input'))};
+        shortcuts.append(option);
+      }
+      date.parentElement.after(shortcuts);
+    }
     form.querySelectorAll('input,textarea,select').forEach((el,j)=>{
       const i=part[j];
       el.value=values[part[j]]||'';
@@ -159,7 +178,7 @@ if(!modestDevice&&matchMedia('(pointer:fine)').matches&&!reduced.matches){
   });
 }
 const notices=[
-  ['Privasi|Privacy','Fail gambar, video, LUT dan audio diproses pada peranti ini. Bahasa, alat kegemaran dan terkini, rentetan bacaan, cabaran dan kegemaran disimpan dalam pelayar. Draf projek kekal dalam sesi tab. Pilih Padam data tempatan untuk membuang pilihan dan draf dalam tab ini. Cache aplikasi membolehkan penggunaan luar talian. Membuka WhatsApp membawa butiran projek ke WhatsApp untuk anda semak. Pautan luaran tertakluk kepada amalan penyedia masing-masing.|Photos, video, LUTs and audio are processed on your device. Language, favourite and recent tools, streaks, challenges and favourites use browser storage. The project draft lasts for the tab session. Clear local data removes preferences and this tab’s draft. The app cache supports offline use. Opening WhatsApp passes the project details to WhatsApp for review. External services handle data under their own policies.'],
+  ['Privasi|Privacy','Fail gambar, video, LUT dan audio diproses pada peranti ini. Bahasa, alat kegemaran dan terkini, rentetan bacaan, cabaran dan kegemaran disimpan dalam pelayar. Draf projek kekal dalam sesi tab. Alat perancangan menyimpan teks dan lakaran secara automatik dalam pelayar ini. Eksport salinan sebelum memadam data. Pilih Padam data tempatan untuk membuang pilihan dan draf dalam tab ini. Cache aplikasi membolehkan penggunaan luar talian. Membuka WhatsApp membawa butiran projek ke WhatsApp untuk anda semak. Pautan luaran tertakluk kepada amalan penyedia masing-masing.|Photos, video, LUTs and audio are processed on your device. Language, favourite and recent tools, streaks, challenges and favourites use browser storage. The project draft lasts for the tab session. Planning tools automatically save text and sketches in this browser. Export a copy before clearing data. Clear local data removes preferences and this tab’s draft. The app cache supports offline use. Opening WhatsApp passes the project details to WhatsApp for review. External services handle data under their own policies.'],
   ['Syarat penggunaan|Terms of use','Gunakan bahan yang anda berhak proses. Semak hasil sebelum digunakan dan simpan fail asal. Anggaran saiz dan zon selamat ialah panduan. Permintaan sebut harga tidak mengesahkan tempahan. Hubungi editorlabmy@gmail.com untuk pertanyaan.|Use material you have permission to process. Check outputs and keep originals. Size estimates and safe zones are guides. A quote request does not confirm a booking. Contact editorlabmy@gmail.com with questions.']
 ];
 if(metricsAvailable){
